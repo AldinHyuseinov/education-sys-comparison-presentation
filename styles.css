@@ -1,0 +1,717 @@
+:root {
+  --ch-red: #d52b1e;
+  --uk-navy: #012169;
+  --uk-red: #c8102e;
+  --gold: #c9a84c;
+  --cream: #f5f0e8;
+  --deep: #0a0e1a;
+  --mid: #141927;
+  --text-light: #e8e4dc;
+  --accent: #7eaed4;
+}
+
+img {
+  margin: 0;
+  width: 2em;
+  height: 1.5em;
+}
+
+.reveal-viewport {
+  background: var(--deep);
+}
+.reveal {
+  font-family: "Lato", sans-serif;
+  color: var(--text-light);
+}
+
+/* ── GLOBAL HELPERS (LARGER FONTS) ── */
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+  font-family: "Playfair Display", serif;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+.reveal h1 {
+  font-size: 3.5rem;
+  font-weight: 900;
+}
+.reveal h2 {
+  font-size: 2.8rem;
+  font-weight: 700;
+}
+.reveal h3 {
+  font-size: 2rem;
+  font-weight: 600;
+}
+.reveal p,
+.reveal li {
+  font-size: 1.3rem;
+  line-height: 1.6;
+}
+.reveal ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.reveal ul li::before {
+  content: "›";
+  color: var(--gold);
+  margin-right: 0.5em;
+  font-weight: bold;
+}
+
+.glass-panel {
+  background: rgba(10, 14, 26, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 2.5rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* ────────────────────────────────
+     SLIDE 1 – INTRO
+  ──────────────────────────────── */
+.slide-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 4rem 2rem;
+}
+.intro-flags {
+  display: flex;
+  gap: 4rem;
+  margin-bottom: 2rem;
+  align-items: center;
+}
+.flag-ch,
+.flag-uk {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  animation: float 4s ease-in-out infinite;
+}
+.flag-ch {
+  animation-delay: 0s;
+}
+.flag-uk {
+  animation-delay: 2s;
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+.vs-badge {
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  padding: 0.4em 1em;
+  border-radius: 4px;
+  letter-spacing: 0.2em;
+  background: rgba(0, 0, 0, 0.5);
+}
+.intro-title {
+  text-align: center;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.intro-title .big {
+  font-family: "Playfair Display", serif;
+  font-size: 4.2rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #fff 30%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: block;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+.intro-title .sub {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.2rem;
+  font-style: italic;
+  color: var(--accent);
+  display: block;
+  margin-top: 0.8rem;
+}
+
+/* ────────────────────────────────
+     SLIDE 2 – WHY THESE COUNTRIES
+  ──────────────────────────────── */
+.why-title {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.why-title h2 {
+  color: var(--cream);
+  font-size: 2.8rem;
+}
+.why-title h2 span {
+  color: var(--gold);
+}
+.why-cards {
+  display: flex;
+  gap: 2rem;
+  width: 100%;
+  justify-content: center;
+}
+.why-card {
+  flex: 1;
+  border-radius: 8px;
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+.why-card.ch {
+  background: rgba(213, 43, 30, 0.15);
+  border-color: rgba(213, 43, 30, 0.4);
+}
+.why-card.uk {
+  background: rgba(1, 33, 105, 0.25);
+  border-color: rgba(1, 33, 105, 0.5);
+}
+.why-card .flag-icon {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+.why-card h3 {
+  color: var(--cream);
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+.why-card ul li {
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
+}
+.why-card .accent-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+}
+.why-card.ch .accent-bar {
+  background: linear-gradient(90deg, var(--ch-red), transparent);
+}
+.why-card.uk .accent-bar {
+  background: linear-gradient(90deg, var(--uk-navy), var(--uk-red));
+}
+.why-shared {
+  margin-top: 2rem;
+  border-top: 1px solid rgba(201, 168, 76, 0.4);
+  padding-top: 1.5rem;
+  text-align: center;
+}
+.why-shared p {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-style: italic;
+}
+
+/* ────────────────────────────────
+     COUNTRY MAIN SLIDES
+  ──────────────────────────────── */
+.country-badge {
+  font-size: 8rem;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 0 50px rgba(0, 0, 0, 0.5));
+}
+.country-title h2 {
+  font-size: 4.5rem;
+  margin-bottom: 0.5rem;
+}
+.country-title.ch h2 {
+  color: #fff;
+  text-shadow: 0 0 40px rgba(213, 43, 30, 0.8);
+}
+.country-title.uk h2 {
+  color: #fff;
+  text-shadow: 0 0 40px rgba(1, 33, 105, 0.8);
+}
+.country-nav-hint {
+  margin-top: 3rem;
+  font-size: 1rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ────────────────────────────────
+     CRITERION SUB-SLIDES
+  ──────────────────────────────── */
+.criterion-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.criterion-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+}
+.slide-criterion.ch .criterion-icon {
+  background: rgba(213, 43, 30, 0.3);
+  border: 2px solid var(--ch-red);
+}
+.slide-criterion.uk .criterion-icon {
+  background: rgba(1, 33, 105, 0.4);
+  border: 2px solid var(--accent);
+}
+.criterion-header h3 {
+  font-size: 2.2rem;
+  margin: 0;
+  color: var(--cream);
+}
+.criterion-header .crit-num {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.criterion-divider {
+  height: 2px;
+  margin-bottom: 1.5rem;
+}
+.slide-criterion.ch .criterion-divider {
+  background: linear-gradient(90deg, var(--ch-red), transparent);
+}
+.slide-criterion.uk .criterion-divider {
+  background: linear-gradient(90deg, var(--uk-navy), transparent);
+}
+
+.criteria-body {
+  display: flex;
+  gap: 3rem;
+  align-items: flex-start;
+}
+.criteria-col {
+  flex: 1;
+}
+.criteria-col ul li {
+  font-size: 1.3rem;
+  margin-bottom: 0.8rem;
+}
+
+.criteria-col h4 {
+  color: var(--gold);
+  font-size: 1.4rem;
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+.tag {
+  font-size: 0.95rem;
+  padding: 0.3em 0.8em;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.tag.red {
+  background: rgba(213, 43, 30, 0.3);
+  color: #ffb3b3;
+  border: 1px solid var(--ch-red);
+}
+.tag.navy {
+  background: rgba(1, 33, 105, 0.5);
+  color: #b3c6ff;
+  border: 1px solid var(--accent);
+}
+.tag.gold {
+  background: rgba(201, 168, 76, 0.3);
+  color: #ffe6a0;
+  border: 1px solid var(--gold);
+}
+.tag.green {
+  background: rgba(50, 180, 100, 0.3);
+  color: #b3ffcc;
+  border: 1px solid rgba(50, 180, 100, 0.5);
+}
+
+.info-box {
+  border-radius: 6px;
+  padding: 1.2rem 1.5rem;
+  margin-top: 1.5rem;
+  font-size: 1.2rem;
+  border-left: 5px solid;
+  background: rgba(255, 255, 255, 0.05);
+}
+.info-box.ch {
+  border-color: var(--ch-red);
+}
+.info-box.uk {
+  border-color: var(--accent);
+}
+.info-box.gold {
+  border-color: var(--gold);
+}
+
+.visual-timeline {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 1.5rem 0;
+  flex-wrap: wrap;
+}
+.tl-block {
+  height: 45px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.05em;
+  text-align: center;
+  padding: 0 1rem;
+  line-height: 1.2;
+}
+.tl-block.pre {
+  background: rgba(201, 168, 76, 0.8);
+  color: #000;
+}
+.tl-block.prim-ch {
+  background: rgba(213, 43, 30, 0.8);
+}
+.tl-block.ks1 {
+  background: rgba(100, 150, 255, 0.8);
+}
+.tl-block.ks2 {
+  background: rgba(1, 33, 105, 0.9);
+}
+.tl-arrow {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.5rem;
+}
+
+.grade-row {
+  display: flex;
+  gap: 0.8rem;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+.grade-box {
+  flex: 1;
+  border-radius: 6px;
+  padding: 0.8rem;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.grade-box .gnum {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* ────────────────────────────────
+     SLIDE 5 – COMPARATIVE
+  ──────────────────────────────── */
+.compare-title {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.compare-title h2 {
+  font-size: 3rem;
+}
+.compare-title h2 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.2rem;
+}
+.compare-table th {
+  font-family: "Playfair Display", serif;
+  font-size: 1.6rem;
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 3px solid rgba(255, 255, 255, 0.2);
+}
+.compare-table th.ch-head {
+  color: #ffb3b3;
+}
+.compare-table th.uk-head {
+  color: #b3c6ff;
+}
+.compare-table th.crit-head {
+  color: var(--gold);
+}
+.compare-table td {
+  padding: 1.2rem 1rem;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  line-height: 1.5;
+}
+.compare-table tr:hover td {
+  background: rgba(255, 255, 255, 0.05);
+}
+.compare-table td.crit {
+  color: var(--gold);
+  font-weight: 700;
+}
+.compare-table td.ch-cell {
+  color: rgba(255, 200, 200, 0.9);
+}
+.compare-table td.uk-cell {
+  color: rgba(200, 220, 255, 0.9);
+}
+
+/* ────────────────────────────────
+     SLIDE 6 – BULGARIA
+  ──────────────────────────────── */
+.bg-title {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.bg-title h2 {
+  font-size: 2.8rem;
+  color: var(--cream);
+}
+.bg-title .minister-tag {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--gold);
+  display: block;
+  margin-top: 0.5rem;
+}
+.bg-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  width: 100%;
+}
+.bg-card {
+  border-radius: 8px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(10, 14, 26, 0.7);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+.bg-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+.bg-card .source-flag {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+.bg-card h4 {
+  font-size: 1.4rem;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+}
+.bg-card p {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+  margin: 0;
+}
+.bg-card .from-label {
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 1rem;
+  display: block;
+}
+.bg-card.from-ch::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ch-red), transparent);
+}
+.bg-card.from-uk::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--uk-navy), transparent);
+}
+.bg-card.synthesis::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+/* ────────────────────────────────
+     SLIDE 7 – SOURCES
+  ──────────────────────────────── */
+.src-title {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.src-title h2 {
+  font-size: 2.8rem;
+}
+.src-title .src-rule {
+  width: 100px;
+  height: 2px;
+  background: var(--gold);
+  margin: 1rem auto;
+}
+
+.src-list {
+  width: 90%;
+  margin: 0 auto;
+}
+.src-item {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  align-items: flex-start;
+}
+.src-num {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2rem;
+  color: var(--gold);
+  font-weight: 600;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.src-text {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+}
+.src-text em {
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.6);
+}
+.src-text strong {
+  color: var(--cream);
+  font-weight: 600;
+}
+.src-note {
+  margin-top: 2rem;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.4);
+  text-align: center;
+  font-style: italic;
+}
+.apa-style {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1rem;
+}
+
+/* ────────────────────────────────
+     SLIDE 8 – THANK YOU
+  ──────────────────────────────── */
+.thanks-inner {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  padding: 4rem;
+}
+.thanks-inner .merci {
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  font-size: 6rem;
+  color: var(--cream);
+  line-height: 1;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.thanks-inner .subtitle {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 2rem;
+  color: var(--gold);
+  margin-top: 1rem;
+}
+.thanks-inner .flags-row {
+  font-size: 4rem;
+  margin-top: 2rem;
+  letter-spacing: 1rem;
+}
+.thanks-inner .outro {
+  margin-top: 2.5rem;
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ────────────────────────────────
+     REVEAL OVERRIDES
+  ──────────────────────────────── */
+.reveal .slides section {
+  padding: 20px;
+}
+.reveal .progress {
+  background: rgba(255, 255, 255, 0.05);
+}
+.reveal .progress span {
+  background: var(--gold);
+}
+.reveal .controls button {
+  color: var(--gold);
+}
+.reveal .slide-number {
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1rem;
+}
+
+/* scrollable inner */
+.scroll-inner {
+  max-height: 72vh;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+.scroll-inner::-webkit-scrollbar {
+  width: 3px;
+}
+.scroll-inner::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 76, 0.3);
+  border-radius: 2px;
+}
