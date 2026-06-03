@@ -63,7 +63,7 @@ img {
 }
 
 .glass-panel {
-  background: rgba(10, 14, 26, 0.65);
+  background: rgb(10, 14, 26);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   padding: 2.5rem;
@@ -146,82 +146,6 @@ img {
   color: var(--accent);
   display: block;
   margin-top: 0.8rem;
-}
-
-/* ────────────────────────────────
-     SLIDE 2 – WHY THESE COUNTRIES
-  ──────────────────────────────── */
-.why-title {
-  text-align: center;
-  margin-bottom: 2rem;
-}
-.why-title h2 {
-  color: var(--cream);
-  font-size: 2.8rem;
-}
-.why-title h2 span {
-  color: var(--gold);
-}
-.why-cards {
-  display: flex;
-  gap: 2rem;
-  width: 100%;
-  justify-content: center;
-}
-.why-card {
-  flex: 1;
-  border-radius: 8px;
-  padding: 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(12px);
-  position: relative;
-  overflow: hidden;
-}
-.why-card.ch {
-  background: rgba(213, 43, 30, 0.15);
-  border-color: rgba(213, 43, 30, 0.4);
-}
-.why-card.uk {
-  background: rgba(1, 33, 105, 0.25);
-  border-color: rgba(1, 33, 105, 0.5);
-}
-.why-card .flag-icon {
-  font-size: 3.5rem;
-  margin-bottom: 1rem;
-  display: block;
-}
-.why-card h3 {
-  color: var(--cream);
-  font-size: 1.8rem;
-  margin-bottom: 1rem;
-}
-.why-card ul li {
-  font-size: 1.2rem;
-  margin-bottom: 0.6rem;
-}
-.why-card .accent-bar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 5px;
-}
-.why-card.ch .accent-bar {
-  background: linear-gradient(90deg, var(--ch-red), transparent);
-}
-.why-card.uk .accent-bar {
-  background: linear-gradient(90deg, var(--uk-navy), var(--uk-red));
-}
-.why-shared {
-  margin-top: 2rem;
-  border-top: 1px solid rgba(201, 168, 76, 0.4);
-  padding-top: 1.5rem;
-  text-align: center;
-}
-.why-shared p {
-  font-size: 1.2rem;
-  color: rgba(255, 255, 255, 0.8);
-  font-style: italic;
 }
 
 /* ────────────────────────────────
@@ -492,6 +416,13 @@ img {
   color: rgba(200, 220, 255, 0.9);
 }
 
+.compare-table th img {
+  width: 1.8rem;
+  height: 1.3rem;
+  vertical-align: middle;
+  margin-right: 0.3em;
+}
+
 /* ────────────────────────────────
      SLIDE 6 – BULGARIA
   ──────────────────────────────── */
@@ -581,6 +512,11 @@ img {
   right: 0;
   height: 4px;
   background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.bg-card img {
+  width: 2.2rem;
+  height: 1.6rem;
 }
 
 /* ────────────────────────────────
